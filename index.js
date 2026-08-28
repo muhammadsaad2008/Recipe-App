@@ -2,6 +2,7 @@
     try {
         const recipeRef = document.querySelector("#recipe");
         const recipeRes = fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${recipeRef.value}`);
+        // Promise Handling
         recipeRes.then((data) => {
             return data.json();
         })
@@ -12,6 +13,7 @@
                     divRef.innerHTML = "Recipe Not Found";
                     return;
                 }
+        // |Mapping
                 const recipeList = data.meals.map((recipe) => {
                     return `
                 <div>
